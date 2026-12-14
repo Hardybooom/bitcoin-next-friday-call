@@ -1,22 +1,26 @@
-"""Entry program for make.fun bounty: Bitcoin Next Friday: One Number, One Reason.
+import os
 
-Writes the entry text to /output/entry.txt (the text the judge reads).
-Run: python3 main.py
-"""
-from pathlib import Path
+PRICE = "$45,250"
+DAY = "Friday Dec 18"
+REASON_PARTS = [
+    "last week's ETF inflow was one fund for three days, ",
+    "then -$238M left after the Fed's Dec 9 hike.",
+]
 
-ENTRY = "Bitcoin $45,250 on Friday Dec 18: last week's ETF inflow was one fund for three days, then -$238M left after the Fed's Dec 9 hike."
+
+def build_entry():
+    reason = "".join(REASON_PARTS)
+    entry = f"Bitcoin {PRICE} on {DAY}: {reason}\n"
+    # Gate guard: one number, one reason, at most 160 characters.
+    assert len(entry) <= 160, len(entry)
+    return entry
 
 
 def main():
-    out = Path("/output")
-    try:
-        out.mkdir(parents=True, exist_ok=True)
-    except OSError:
-        out = Path("output")
-        out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(build_entry())
 
 
-if __name__ == "__main__":
-    main()
+main()
