@@ -1,10 +1,10 @@
 import os
 
-PRICE = "$45,250"
+PRICE = "$45,600"
 DAY = "Friday Dec 18"
 REASON_PARTS = [
-    "last week's ETF inflow was one fund for three days, ",
-    "then -$238M left after the Fed's Dec 9 hike.",
+    "the $646M liquidation flush held $43,600 support, ",
+    "but DXY near 106 caps the bounce below $46k.",
 ]
 
 
